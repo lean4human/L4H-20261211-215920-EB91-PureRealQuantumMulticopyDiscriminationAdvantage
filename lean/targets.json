@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215920-EB91-PureRealQuantumMulticopyDiscriminationAdvantage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed integer $d>2$, consider minimum-error discrimination of $k$ identical copies of one of $N$ equally likely states. Write $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ for the optimum over pure real quantum encodings and joint measurements, and $\\Omega^{\\mathrm{cl}}(d,N,k)$ for the optimum over classical encodings and decoders of the same dimension.\n\nDoes there exist a constant $C_d>0$ and a positive integer $K_d$ such that, for every integer $k\\ge K_d$ and every integer $N\\ge \\binom{d+k-1}{k}$,\n$$\n\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)\\le C_d\\,\\Omega^{\\mathrm{cl}}(d,N,k)?\n$$\n\nThe classical optimum in this range has order $k^{(d-1)/2}/N$ for fixed $d$. A classical distribution can be encoded by a real vector of square-root amplitudes and read in the standard basis. Thus the question asks whether the optimum for pure real states has the same growth order in this range.",
+          "title": "Do pure real quantum states have only a constant advantage in multicopy discrimination?",
+          "value": "Determines whether real amplitudes can improve the growth order of optimal discrimination over classical encodings as the number of copies increases in a fixed dimension."
+        },
+        "zh": {
+          "statement": "对每个固定的整数 $d>2$，考虑从 $N$ 个等先验状态中取一个状态，并给出它的 $k$ 份相同副本的最小错误判别任务。记 $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ 为遍历纯实量子编码和联合测量所得的最优成功率，记 $\\Omega^{\\mathrm{cl}}(d,N,k)$ 为遍历同维经典编码和解码所得的最优成功率。\n\n是否存在常数 $C_d>0$ 和正整数 $K_d$，使得对每个整数 $k\\ge K_d$ 和每个整数 $N\\ge \\binom{d+k-1}{k}$ 都有\n$$\n\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)\\le C_d\\,\\Omega^{\\mathrm{cl}}(d,N,k)?\n$$\n\n固定 $d$ 后，这一范围内经典最优成功率的渐近阶为 $k^{(d-1)/2}/N$。把经典分布编码为各坐标振幅为概率平方根的实向量，再按标准基测量，即可实现经典方案。因此，这一子问也就是纯实态的最优成功率在此范围内是否有相同的渐近阶。",
+          "title": "多副本判别中纯实量子态的优势是否至多为常数因子？",
+          "value": "判定在固定维数下增加副本数时，实振幅编码能否提高最优判别成功率相对于经典编码的渐近阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maria Kvashchuk",
+          "Polina Chernyshova",
+          "Lucas E. A. Porto",
+          "Ties-A. Ohst",
+          "Lucas B. Vieira",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "Section Twelve, first open question, page twenty-one.",
+        "path": "README.md",
+        "prior_credit": "The six authors pose the higher-dimensional question in Section Twelve. Their classical benchmark comes from Theorems Seven dot Two and Seven dot Three. Theorem Eight dot One gives a spectral upper bound and conditional attainment for pure real states. Section Eight, subsection Four, proves the comparison in dimension two.",
+        "revision": "35161c5f64cfb72f729de2123855d263d0911f9a",
+        "sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2"
+      },
+      "state": "preparing",
+      "target_digest": "443a92e8aa3be6cc494690347f008f7dbc94a003dbf6003a3557baed27488293"
+    }
+  }
 }
