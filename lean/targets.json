@@ -24,6 +24,30 @@
           "value": "判定在固定维数下增加副本数时，实振幅编码能否提高最优判别成功率相对于经典编码的渐近阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The target starts at dimension three, with dimension two supplied by Section Eight of the paper. Equality at the copy cutoff and at the label threshold is included. These bounds make both the copy count and the label count strictly positive.",
+        "correspondence": {
+          "conclusion": "The real pure optimal success probability is at most the dimension-dependent factor times the same-dimensional classical optimum. The square-root encoding supplies the other comparison, so this upper bound answers the order comparison in the stated regime.",
+          "correspondence": "The tensor product coordinates are products over words, and the quantum and classical objectives are normalized sums over uniformly likely labels. Finite-dimensional compactness identifies the Lean suprema with the maxima in the manuscript. Classical saturation and monotonicity of the unnormalized real optimum identify the large-label regimes.",
+          "definitions": "Uniform priors and joint decoding come from Definitions One and Two. Section Eight supplies the real pure state restriction. Definition Ten and Equations Seventy-Three and Seventy-Seven describe the classical distributions and decoding probabilities.",
+          "hypotheses": "Fix an integer dimension above two. Take a positive real constant and a positive integer copy cutoff that may depend on dimension. Consider every copy count at or above that cutoff and every label count at or above the classical saturation threshold from Theorem Seven dot Two.",
+          "reviewer": "site-review-h0K4ZbHSPkPHWgPAIyF-CXw8cRkDchx3bILrTI1YdZk",
+          "scope": "This is the explicitly posed constant-factor subquestion under the same-dimensional classical convention of Section Seven. The opening sentence also asks broadly for asymptotic behavior, including possible information beyond a growth order. The constant-factor comparison has its own question sentence.",
+          "source_statement": "The last sentence of the first open question on page twenty-one asks whether the advantage of pure real states over classical encoding stays bounded in every dimension. The first sentence places the question in dimensions greater than two."
+        },
+        "dependencies": "The target imports Mathlib and uses finite products and sums, positive semidefinite matrices, natural binomial coefficients and real suprema. The paper supplies the problem and the benchmark, and the target includes the optimization definitions explicitly.",
+        "domains": "Natural numbers index dimensions, copies and labels. There is one joint real matrix on the finite tensor-word space for each label. The classical encoder and decoder are nonnegative normalized real arrays on the corresponding finite sets.",
+        "evidence": {
+          "audit_sha256": "1912b8afb8a5f5a30d6987dd0f4f406de3249167f70b36d9cfc368dfca20b01b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b9e64d0b2637d346a20ed8eaabf2767916ce0923de032c06a76e430097c16f0"
+        },
+        "nonvacuity": "For each dimension and each admissible copy count there are arbitrarily large label counts. One can always choose a coordinate unit vector and one identity measurement effect, or a deterministic symbol and decoder. Both feasible sets are compact and their objectives are continuous.",
+        "preparer": "site-publication-35161c5f64cfb72f729de2123855d263d0911f9a",
+        "reviewer": "site-review-h0K4ZbHSPkPHWgPAIyF-CXw8cRkDchx3bILrTI1YdZk",
+        "source_sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2",
+        "target_digest": "443a92e8aa3be6cc494690347f008f7dbc94a003dbf6003a3557baed27488293"
+      },
       "source": {
         "authors": [
           "Maria Kvashchuk",
@@ -39,7 +63,7 @@
         "revision": "35161c5f64cfb72f729de2123855d263d0911f9a",
         "sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "443a92e8aa3be6cc494690347f008f7dbc94a003dbf6003a3557baed27488293"
     }
   }
