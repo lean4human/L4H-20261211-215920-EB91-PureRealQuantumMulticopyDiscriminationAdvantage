@@ -1,0 +1,128 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed integer $d>2$, consider minimum-error discrimination of $k$ identical copies of one of $N$ equally likely states. Write $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ for the optimum over pure real quantum encodings and joint measurements, and $\\Omega^{\\mathrm{cl}}(d,N,k)$ for the optimum over classical encodings and decoders of the same dimension.",
+      "id": "uniform-multicopy-task",
+      "lean_fragment": "        s = Finset.sum Finset.univ (fun i => realScore d k (x i) (M i)) / (N : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take positive integers $N$ and $k$. In the real quantum model, choose unit vectors $x_i\\in\\mathbb R^d$ for $1\\le i\\le N$. The encoded states are $x_i x_i^{\\mathsf T}$ and the received vectors are $x_i^{\\otimes k}$. The optimum is the maximum of",
+      "id": "real-pure-encoding",
+      "lean_fragment": "      ∃ x : Fin N → Fin d → ℝ,\n      ∃ M : Fin N → Matrix (Fin k → Fin d) (Fin k → Fin d) ℝ,\n        (∀ i, Finset.sum Finset.univ (fun a : Fin d => (x i a) ^ 2) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over all such vectors and all real symmetric positive semidefinite measurement effects $M_i$ on $(\\mathbb R^d)^{\\otimes k}$ satisfying $\\sum_i M_i=I$. Taking entrywise real parts preserves the scores of complex measurement effects on these real vectors, so real effects give the same optimum.",
+      "id": "joint-real-measurement",
+      "lean_fragment": "        (∀ i, (M i).PosSemidef) ∧\n        Finset.sum Finset.univ M = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take positive integers $N$ and $k$. In the real quantum model, choose unit vectors $x_i\\in\\mathbb R^d$ for $1\\le i\\le N$. The encoded states are $x_i x_i^{\\mathsf T}$ and the received vectors are $x_i^{\\otimes k}$. The optimum is the maximum of\n$$\n\\frac{1}{N}\\sum_{i=1}^{N}(x_i^{\\otimes k})^{\\mathsf T}M_i x_i^{\\otimes k}\n$$\nover all such vectors and all real symmetric positive semidefinite measurement effects $M_i$ on $(\\mathbb R^d)^{\\otimes k}$ satisfying $\\sum_i M_i=I$. Taking entrywise real parts preserves the scores of complex measurement effects on these real vectors, so real effects give the same optimum.",
+      "id": "real-success-score",
+      "lean_fragment": "  let realScore (d k : ℕ) (x : Fin d → ℝ)\n      (E : Matrix (Fin k → Fin d) (Fin k → Fin d) ℝ) : ℝ :=\n    Finset.sum Finset.univ (fun u : Fin k → Fin d =>\n      Finset.sum Finset.univ (fun v : Fin k → Fin d =>\n        wordWeight d k x u * E u v * wordWeight d k x v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the classical model, choose arbitrary probability distributions $p_i$ on $\\{1,\\ldots,d\\}$. Given label $i$, the observed word $w=(w_1,\\ldots,w_k)$ consists of independent samples from $p_i$. A decoder is any conditional distribution $q(i\\mid w)$ on labels. Maximize",
+      "id": "classical-encoding",
+      "lean_fragment": "      ∃ p : Fin N → Fin d → ℝ,\n      ∃ q : (Fin k → Fin d) → Fin N → ℝ,\n        (∀ i a, 0 ≤ p i a) ∧\n        (∀ i, Finset.sum Finset.univ (p i) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the classical model, choose arbitrary probability distributions $p_i$ on $\\{1,\\ldots,d\\}$. Given label $i$, the observed word $w=(w_1,\\ldots,w_k)$ consists of independent samples from $p_i$. A decoder is any conditional distribution $q(i\\mid w)$ on labels. Maximize\n$$\n\\frac{1}{N}\\sum_{i=1}^{N}\\sum_{w\\in\\{1,\\ldots,d\\}^k}\nq(i\\mid w)\\prod_{t=1}^{k}p_i(w_t)\n$$\nover the encodings and the decoder.",
+      "id": "classical-decoder-and-score",
+      "lean_fragment": "        (∀ w i, 0 ≤ q w i) ∧\n        (∀ w, Finset.sum Finset.univ (q w) = 1) ∧\n        s = Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun w : Fin k → Fin d =>\n            wordWeight d k (p i) w * q w i)) / (N : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed integer $d>2$, consider minimum-error discrimination of $k$ identical copies of one of $N$ equally likely states. Write $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ for the optimum over pure real quantum encodings and joint measurements, and $\\Omega^{\\mathrm{cl}}(d,N,k)$ for the optimum over classical encodings and decoders of the same dimension.\n\nDoes there exist a constant $C_d>0$ and a positive integer $K_d$ such that, for every integer $k\\ge K_d$ and every integer $N\\ge \\binom{d+k-1}{k}$,",
+      "id": "fixed-dimension-copy-quantifiers",
+      "lean_fragment": "  ∀ d : ℕ, 2 < d →\n    ∃ C : ℝ, 0 < C ∧\n      ∃ K : ℕ, 0 < K ∧\n        ∀ k : ℕ, K ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The label count is in the regime where $N\\Omega^{\\mathrm{cl}}(d,N,k)$ has reached its saturation value for fixed $d,k$. Adding labels with zero measurement effects shows that $N\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ is nondecreasing in $N$. Hence the stated upper comparison is equivalent to requiring it for all sufficiently large $N$ at each $k$, with the same constant $C_d$. The constant and the lower cutoff for copies may depend on $d$.",
+      "id": "label-saturation-regime",
+      "lean_fragment": "          ∀ N : ℕ, Nat.choose (d + k - 1) k ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a constant $C_d>0$ and a positive integer $K_d$ such that, for every integer $k\\ge K_d$ and every integer $N\\ge \\binom{d+k-1}{k}$,\n$$\n\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)\\le C_d\\,\\Omega^{\\mathrm{cl}}(d,N,k)?\n$$\n\nThe classical optimum in this range has order $k^{(d-1)/2}/N$ for fixed $d$. A classical distribution can be encoded by a real vector of square-root amplitudes and read in the standard basis. Thus the question asks whether the optimum for pure real states has the same growth order in this range.",
+      "id": "constant-factor-upper-comparison",
+      "lean_fragment": "            omegaRealPure d N k ≤ C * omegaClassical d N k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35161c5f64cfb72f729de2123855d263d0911f9a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a dimension-dependent constant and copy cutoff and requires one bound for all label counts at or above the classical saturation threshold. Both optimal success probabilities range over all permitted encodings and measurements or decoders.",
+      "credit": "Maria Kvashchuk, Polina Chernyshova, Lucas E. A. Porto, Ties-A. Ohst, Lucas B. Vieira, and Marco Túlio Quintino posed the question and established the classical benchmark, the spectral bound for pure real states, and the constant-factor comparison for real two-level states.",
+      "motivation": "The authors found a constant advantage for real two-level states. They ask whether the advantage stays bounded as the number of copies grows in each fixed higher dimension, compared with classical encodings in that same dimension.",
+      "statement": "For each fixed integer $d>2$, consider minimum-error discrimination of $k$ identical copies of one of $N$ equally likely states. Write $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ for the optimum over pure real quantum encodings and joint measurements, and $\\Omega^{\\mathrm{cl}}(d,N,k)$ for the optimum over classical encodings and decoders of the same dimension.\n\nDoes there exist a constant $C_d>0$ and a positive integer $K_d$ such that, for every integer $k\\ge K_d$ and every integer $N\\ge \\binom{d+k-1}{k}$,\n$$\n\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)\\le C_d\\,\\Omega^{\\mathrm{cl}}(d,N,k)?\n$$\n\nThe classical optimum in this range has order $k^{(d-1)/2}/N$ for fixed $d$. A classical distribution can be encoded by a real vector of square-root amplitudes and read in the standard basis. Thus the question asks whether the optimum for pure real states has the same growth order in this range.",
+      "title": "Do pure real quantum states have only a constant advantage in multicopy discrimination?"
+    },
+    "zh": {
+      "contribution": "形式化明确了只依赖维数的比较常数和副本数下限，并对达到经典饱和门槛后的所有标签数统一比较。两种最优成功率分别遍历各自允许的编码及测量或解码器。",
+      "credit": "Maria Kvashchuk、Polina Chernyshova、Lucas E. A. Porto、Ties-A. Ohst、Lucas B. Vieira 与 Marco Túlio Quintino 提出了此问，并给出经典基准、纯实态的谱上界和二维实态的常数因子比较。",
+      "motivation": "原作者发现，实二能级态相对经典比特的多副本判别优势至多为常数因子。他们进一步询问，在每个固定的更高维数下，随着副本数增加，相对于同维经典编码的优势是否仍有常数上界。",
+      "statement": "对每个固定的整数 $d>2$，考虑从 $N$ 个等先验状态中取一个状态，并给出它的 $k$ 份相同副本的最小错误判别任务。记 $\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)$ 为遍历纯实量子编码和联合测量所得的最优成功率，记 $\\Omega^{\\mathrm{cl}}(d,N,k)$ 为遍历同维经典编码和解码所得的最优成功率。\n\n是否存在常数 $C_d>0$ 和正整数 $K_d$，使得对每个整数 $k\\ge K_d$ 和每个整数 $N\\ge \\binom{d+k-1}{k}$ 都有\n$$\n\\Omega_{\\mathrm{pure}}^{\\mathrm{real}}(d,N,k)\\le C_d\\,\\Omega^{\\mathrm{cl}}(d,N,k)?\n$$\n\n固定 $d$ 后，这一范围内经典最优成功率的渐近阶为 $k^{(d-1)/2}/N$。把经典分布编码为各坐标振幅为概率平方根的实向量，再按标准基测量，即可实现经典方案。因此，这一子问也就是纯实态的最优成功率在此范围内是否有相同的渐近阶。",
+      "title": "多副本判别中纯实量子态的优势是否至多为常数因子？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215920-EB91-PureRealQuantumMulticopyDiscriminationAdvantage",
+  "review_scope": {
+    "boundary_cases": "The target starts at dimension three, with dimension two supplied by Section Eight of the paper. Equality at the copy cutoff and at the label threshold is included. These bounds make both the copy count and the label count strictly positive.",
+    "correspondence": {
+      "conclusion": "The real pure optimal success probability is at most the dimension-dependent factor times the same-dimensional classical optimum. The square-root encoding supplies the other comparison, so this upper bound answers the order comparison in the stated regime.",
+      "correspondence": "The tensor product coordinates are products over words, and the quantum and classical objectives are normalized sums over uniformly likely labels. Finite-dimensional compactness identifies the Lean suprema with the maxima in the manuscript. Classical saturation and monotonicity of the unnormalized real optimum identify the large-label regimes.",
+      "definitions": "Uniform priors and joint decoding come from Definitions One and Two. Section Eight supplies the real pure state restriction. Definition Ten and Equations Seventy-Three and Seventy-Seven describe the classical distributions and decoding probabilities.",
+      "hypotheses": "Fix an integer dimension above two. Take a positive real constant and a positive integer copy cutoff that may depend on dimension. Consider every copy count at or above that cutoff and every label count at or above the classical saturation threshold from Theorem Seven dot Two.",
+      "reviewer": "site-review-h0K4ZbHSPkPHWgPAIyF-CXw8cRkDchx3bILrTI1YdZk",
+      "scope": "This is the explicitly posed constant-factor subquestion under the same-dimensional classical convention of Section Seven. The opening sentence also asks broadly for asymptotic behavior, including possible information beyond a growth order. The constant-factor comparison has its own question sentence.",
+      "source_statement": "The last sentence of the first open question on page twenty-one asks whether the advantage of pure real states over classical encoding stays bounded in every dimension. The first sentence places the question in dimensions greater than two."
+    },
+    "dependencies": "The target imports Mathlib and uses finite products and sums, positive semidefinite matrices, natural binomial coefficients and real suprema. The paper supplies the problem and the benchmark, and the target includes the optimization definitions explicitly.",
+    "domains": "Natural numbers index dimensions, copies and labels. There is one joint real matrix on the finite tensor-word space for each label. The classical encoder and decoder are nonnegative normalized real arrays on the corresponding finite sets.",
+    "nonvacuity": "For each dimension and each admissible copy count there are arbitrarily large label counts. One can always choose a coordinate unit vector and one identity measurement effect, or a deterministic symbol and decoder. Both feasible sets are compact and their objectives are continuous.",
+    "preparer": "site-publication-35161c5f64cfb72f729de2123855d263d0911f9a",
+    "reviewer": "site-review-h0K4ZbHSPkPHWgPAIyF-CXw8cRkDchx3bILrTI1YdZk",
+    "source_sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2",
+    "target_digest": "443a92e8aa3be6cc494690347f008f7dbc94a003dbf6003a3557baed27488293"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maria Kvashchuk",
+      "Polina Chernyshova",
+      "Lucas E. A. Porto",
+      "Ties-A. Ohst",
+      "Lucas B. Vieira",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "Section Twelve, first open question, page twenty-one.",
+    "path": "README.md",
+    "prior_credit": "The six authors pose the higher-dimensional question in Section Twelve. Their classical benchmark comes from Theorems Seven dot Two and Seven dot Three. Theorem Eight dot One gives a spectral upper bound and conditional attainment for pure real states. Section Eight, subsection Four, proves the comparison in dimension two.",
+    "revision": "35161c5f64cfb72f729de2123855d263d0911f9a",
+    "sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2"
+  },
+  "source_digest": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2",
+  "sources": {
+    "README.md": {
+      "sha256": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let wordWeight (d k : ℕ) (x : Fin d → ℝ) (w : Fin k → Fin d) : ℝ :=\n    Finset.prod Finset.univ (fun t : Fin k => x (w t))\n  let realScore (d k : ℕ) (x : Fin d → ℝ)\n      (E : Matrix (Fin k → Fin d) (Fin k → Fin d) ℝ) : ℝ :=\n    Finset.sum Finset.univ (fun u : Fin k → Fin d =>\n      Finset.sum Finset.univ (fun v : Fin k → Fin d =>\n        wordWeight d k x u * E u v * wordWeight d k x v))\n  let omegaRealPure (d N k : ℕ) : ℝ :=\n    sSup {s : ℝ |\n      ∃ x : Fin N → Fin d → ℝ,\n      ∃ M : Fin N → Matrix (Fin k → Fin d) (Fin k → Fin d) ℝ,\n        (∀ i, Finset.sum Finset.univ (fun a : Fin d => (x i a) ^ 2) = 1) ∧\n        (∀ i, (M i).PosSemidef) ∧\n        Finset.sum Finset.univ M = 1 ∧\n        s = Finset.sum Finset.univ (fun i => realScore d k (x i) (M i)) / (N : ℝ)}\n  let omegaClassical (d N k : ℕ) : ℝ :=\n    sSup {s : ℝ |\n      ∃ p : Fin N → Fin d → ℝ,\n      ∃ q : (Fin k → Fin d) → Fin N → ℝ,\n        (∀ i a, 0 ≤ p i a) ∧\n        (∀ i, Finset.sum Finset.univ (p i) = 1) ∧\n        (∀ w i, 0 ≤ q w i) ∧\n        (∀ w, Finset.sum Finset.univ (q w) = 1) ∧\n        s = Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun w : Fin k → Fin d =>\n            wordWeight d k (p i) w * q w i)) / (N : ℝ)}\n  ∀ d : ℕ, 2 < d →\n    ∃ C : ℝ, 0 < C ∧\n      ∃ K : ℕ, 0 < K ∧\n        ∀ k : ℕ, K ≤ k →\n          ∀ N : ℕ, Nat.choose (d + k - 1) k ≤ N →\n            omegaRealPure d N k ≤ C * omegaClassical d N k\n",
+    "state": "preparing",
+    "target_digest": "443a92e8aa3be6cc494690347f008f7dbc94a003dbf6003a3557baed27488293"
+  },
+  "target_id": "proposition"
+}

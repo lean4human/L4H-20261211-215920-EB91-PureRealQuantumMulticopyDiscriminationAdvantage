@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor dividing the score stays nonzero at the lowest allowed label count. The same normalization applies at every allowed copy count.",
+      "clause": "uniform-multicopy-task",
+      "conclusion": "The formal objectives express maximum average probability of correctly identifying the prepared label, which is the minimum-error discrimination criterion of the paper.",
+      "definitions": "A label is selected with uniform probability and the receiver gets identical copies of its encoded state. The average divides the sum of conditional scores by the number of labels.",
+      "dependencies": "The normalization is the factor in Definition One and Equation Two. The classical formula uses the same factor in Equation Seventy-Seven.",
+      "hypotheses": "The label count is positive in the comparison domain. Each label can have its own encoding and the receiver has access to the entire word of outcomes or the joint tensor system.",
+      "nonvacuity": "Giving the first label the identity effect, or always decoding to the first classical label, achieves a positive average probability of correctly guessing.",
+      "quantifiers": "The target compares the two optimal objectives for each admissible dimension, copy count and label count. The normalization uses the same label count in both objectives.",
+      "scope_and_credit": "Definitions One and Two in Section Two establish the uniform-prior multicopy model used by the six authors throughout the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector may have zero or negative coordinates. A global change of sign keeps the rank-one density matrix and the measured success probability the same.",
+      "clause": "real-pure-encoding",
+      "conclusion": "The admissible state families are precisely the pure real encodings that enter the real model of Section Eight, with the full tensor basis indexed by words.",
+      "definitions": "A real unit vector gives a rank-one real density matrix. Its repeated tensor vector has coordinates equal to the product of the selected vector entries across the copies.",
+      "dependencies": "The squared norm at line fifteen imposes the unit-vector condition, and the finite product at lines four and five gives the tensor coordinates.",
+      "hypotheses": "The coordinates are real and their squared sum is one. All copies for the same label use the same single-copy vector.",
+      "nonvacuity": "A coordinate unit vector supplies an admissible encoding for any label in every allowed dimension. Repetition of the same encoding still gives a valid labeled ensemble.",
+      "quantifiers": "An entire family of real vectors is selected for each optimization. Each label separately satisfies the same unit-norm condition.",
+      "scope_and_credit": "The purity and real-entry restrictions come from Section Eight and Theorem Eight dot One of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A null effect is allowed for any label. It is also legal for a single effect to be the identity when all the other effects vanish.",
+      "clause": "joint-real-measurement",
+      "conclusion": "The real effects generate the same achievable scores on these real pure states as complex effects, and the target optimizes over all real joint effects.",
+      "definitions": "Positive semidefiniteness for a real matrix includes symmetry. The sum of effects is the identity matrix on all tensor words, so the effects define a normalized joint measurement.",
+      "dependencies": "Definition One uses a joint POVM. Mathlib positive semidefiniteness and matrix identity encode its two constraints in the real tensor basis.",
+      "hypotheses": "All effects act on the same tensor space. Taking entrywise real parts of complex effects preserves positivity on real vectors and the sum to the identity.",
+      "nonvacuity": "The identity for the first label and zero effects for the remaining labels satisfy symmetry, positivity and normalization in the full tensor space.",
+      "quantifiers": "There is one joint measurement effect for each label. The positivity condition applies to every effect and the identity condition sums over all the labels.",
+      "scope_and_credit": "The POVM condition is from Section Two and the real-state setting is from Section Eight. Taking real parts justifies the coordinate form in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients and zero effects contribute zero. Compactness of the real finite-dimensional feasible set makes using a supremum equivalent to using the maximum in the manuscript.",
+      "clause": "real-success-score",
+      "conclusion": "The rank-one trace score in Equation Two equals the written real quadratic form. Its average matches the objective under the first real supremum.",
+      "definitions": "The matrix quadratic form is written as a double sum over tensor words. Each factor obtained from the state vector is the product of its entries over the copy positions.",
+      "dependencies": "The finite product defines tensor coordinates and the double sum defines the quadratic form. Lines eleven through eighteen take the supremum of normalized totals.",
+      "hypotheses": "The tensor vectors have unit length because their single-copy vectors do. The effects are normalized and positive semidefinite, so every conditional score is between zero and one.",
+      "nonvacuity": "Unit vectors, one identity effect, and the rest zero give an element of the feasible score set. The conditional scores are all bounded by one.",
+      "quantifiers": "The objective sums the scored effect for each label and ranges over the admissible ensemble and measurement families together. The two optimization choices may depend on the parameters.",
+      "scope_and_credit": "The underlying success criterion is Equation Two and the real pure specialization belongs to Section Eight. The quadratic form is the tensor-coordinate expression of that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses and distributions with zero entries are permitted. The alphabet is nonempty because all compared dimensions are greater than two.",
+      "clause": "classical-encoding",
+      "conclusion": "The classical admissible ensemble is the family of all diagonal states of the indicated dimension and their independent copies, matching Definition Ten.",
+      "definitions": "The encoding array gives the conditional probability of a symbol given the label. The product over positions gives the probability of the whole word given that label.",
+      "dependencies": "Section Seven, Equations Seventy-Three and Seventy-Nine, give the independent word probabilities. The finite product gives the same probability in the target.",
+      "hypotheses": "All encoder entries are nonnegative and each row has sum one. The alphabet has the same cardinality as the dimension of the real quantum states.",
+      "nonvacuity": "Choose a fixed symbol and place all mass on it for every label. This gives a valid encoder in every admissible dimension.",
+      "quantifiers": "Every label has an arbitrary probability distribution on the same fixed alphabet, and each of its copies is sampled independently from that distribution.",
+      "scope_and_credit": "The original authors use general classical states in Definition Ten. The alphabet here follows their dimension-matched benchmark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A decoder is defined even for zero-probability words. A deterministic choice is permitted, including any maximizing label in the case of a tie.",
+      "clause": "classical-decoder-and-score",
+      "conclusion": "The classical supremum has the value in Definition Ten. Maximizing separately over each conditional distribution also yields the maximum-likelihood expression in Equation Seventy-Nine.",
+      "definitions": "The inner sum multiplies the word probability by the probability of choosing the correct label. Summing these scores and dividing by the number of labels gives average success.",
+      "dependencies": "The decoder and success formula correspond to Equations Seventy-Four, Seventy-Seven and Seventy-Eight. The word-weight definition provides the product of sampling probabilities.",
+      "hypotheses": "Decoder entries are nonnegative and their sum over labels is one for each word. These conditions encode a diagonal POVM with unrestricted classical post-processing.",
+      "nonvacuity": "Always choosing the first label meets the per-word normalization. The encoder and decoder simplex products are compact and the success objective is continuous.",
+      "quantifiers": "One conditional label distribution is chosen independently for each received word. Optimization ranges over every feasible encoder and every feasible decoder.",
+      "scope_and_credit": "The classical score and its maximum-likelihood reformulation are from Theorem Seven dot One and Definition Ten in the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of exactly the cutoff number of copies is included. Dimension two already has a constant ratio in the asymptotic regime proved in Section Eight.",
+      "clause": "fixed-dimension-copy-quantifiers",
+      "conclusion": "The quantifier order expresses a dimension-dependent but otherwise uniform bound on the advantage as the number of copies increases.",
+      "definitions": "The copy cutoff specifies eventual behavior in the number of identical copies for each fixed dimension. The multiplicative factor is uniform in both copies and labels.",
+      "dependencies": "Section Seven subsection Four and Section Eight subsection Four establish the fixed-dimension asymptotic convention used to read the question.",
+      "hypotheses": "The source explicitly asks about dimensions greater than two. All copy counts at or above the dimension-dependent cutoff belong to the comparison whenever the label bound holds.",
+      "nonvacuity": "Every candidate positive cutoff leaves infinitely many copy counts to test. Each such copy count admits label counts at or above the binomial threshold.",
+      "quantifiers": "Each natural dimension above two has a positive real factor and a positive natural cutoff. The factor and cutoff are chosen before quantifying over copies and labels.",
+      "scope_and_credit": "The final question sentence on page twenty-one is the authors’ independent constant-factor subquestion. The frozen proposition covers its higher-dimensional case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the binomial threshold is included. The coefficient is positive because the copy count is at most the upper argument of the coefficient in the allowed dimensions.",
+      "clause": "label-saturation-regime",
+      "conclusion": "The uniform bound for each sufficiently large label count at a fixed copy count is equivalent to the bound throughout the saturated range because the unnormalized real optimum is nondecreasing.",
+      "definitions": "The binomial coefficient counts weak compositions of the copy count across the alphabet. It is the number of word types in Theorem Seven dot Two.",
+      "dependencies": "Theorem Seven dot Two gives the saturated classical value in Equation Eighty-Seven. The real measurement constraints permit adding zero effects to extend a feasible family.",
+      "hypotheses": "The classical optimum multiplied by the label count has saturated at this threshold. For a larger label count, one can append real labels with zero measurement effects.",
+      "nonvacuity": "The threshold is a finite natural number at each allowed dimension and copy count. Choosing the threshold itself or any larger number supplies an admissible label count.",
+      "quantifiers": "For every allowed copy count, the comparison applies to all label counts at or above the binomial coefficient for that dimension and copy count.",
+      "scope_and_credit": "This range makes the authors’ large-label convention explicit, using their classical theorem and their dimension-two comparison as the two anchors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the proposed comparison is allowed. The classical optimum is positive in the permitted domain, so the comparison gives a meaningful bound on the ratio.",
+      "clause": "constant-factor-upper-comparison",
+      "conclusion": "The target asks for the upper comparison in the direction stated in the manuscript. The classical strategy realized by square-root amplitudes gives the companion lower bound and hence the growth-order interpretation.",
+      "definitions": "The left side is the real pure optimum and the right side is the chosen factor times the classical optimum. Each is the supremum of its normalized success scores.",
+      "dependencies": "The target uses the two locally defined suprema. Equation Eighty-Seven and the estimate of Equation One Hundred Ten give the classical order on this label range.",
+      "hypotheses": "Both optima are taken in the same single-copy dimension, with uniform priors and the same number of copies and labels. The classical saturation bound is in force.",
+      "nonvacuity": "A deterministic strategy always succeeds with probability at least the reciprocal of the label count. Thus even the smallest achievable classical benchmark here is positive.",
+      "quantifiers": "The same positive factor bounds the real optimum for every admissible copy and label count in the chosen dimension, with both optima computed for identical parameters.",
+      "scope_and_credit": "The authors posed the constant-factor comparison in Section Twelve. Their established spectral bound and their result for dimension two belong to Section Eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b9e64d0b2637d346a20ed8eaabf2767916ce0923de032c06a76e430097c16f0",
+  "repository": "lean4human/L4H-20261211-215920-EB91-PureRealQuantumMulticopyDiscriminationAdvantage",
+  "reviewer_operation": "site-review-h0K4ZbHSPkPHWgPAIyF-CXw8cRkDchx3bILrTI1YdZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question sentence on page twenty-one asks whether the discrimination advantage of pure real states remains bounded in each dimension above two. We checked the uniform-prior task, pure real encodings, joint effects and both optimal success objectives against Section Two, Section Seven and Section Eight. The paper’s classical comparison uses the same dimension and the saturation boundary of Theorem Seven dot Two. Monotonicity of the unnormalized real optimum justifies replacing an eventual label count by the saturation threshold. The target states the complete constant-factor subquestion, with one factor and one copy cutoff chosen per dimension. The more general asymptotic inquiry in the opening sentence has its own scope.",
+  "source_digest": "34445116bf80f43dac5181a037c3ec0e5b55d73141361be96d7b7cb2b66c63d2",
+  "target_id": "proposition"
+}
